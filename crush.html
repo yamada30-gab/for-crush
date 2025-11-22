@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>For My Crush</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#fff6f8;
+      --card:#ffffff;
+      --accent:#ff6b8a;
+      --muted:#6b6b6b;
+      --glass: rgba(255,255,255,0.6);
+      --shadow: 0 6px 20px rgba(0,0,0,0.08);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Montserrat,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial}
+    body{
+      background: linear-gradient(180deg,var(--bg),#fff);
+      display:flex;align-items:center;justify-content:center;padding:40px;
+    }
+
+    .card{
+      width:100%;max-width:920px;background:var(--card);border-radius:20px;padding:28px;box-shadow:var(--shadow);display:grid;grid-template-columns:340px 1fr;gap:24px;align-items:center;
+      backdrop-filter: blur(6px);
+    }
+
+    /* left column */
+    .photo-wrap{position:relative;border-radius:16px;overflow:hidden;height:420px;display:flex;flex-direction:column;justify-content:space-between}
+    .photo{
+      background-size:cover;background-position:center;height:100%;display:block;
+    }
+
+    .heart-badge{
+      position:absolute;left:18px;top:18px;background:var(--accent);color:white;padding:8px 12px;border-radius:999px;font-weight:600;display:inline-flex;gap:8px;align-items:center;box-shadow:0 6px 18px rgba(255,107,138,0.18);
+    }
+
+    .photo-credit{position:absolute;left:18px;bottom:18px;padding:6px 10px;border-radius:8px;background:rgba(0,0,0,0.35);color:#fff;font-size:13px}
+
+    /* right column */
+    .content h1{font-family:'Great Vibes',cursive;font-size:44px;margin:0 0 6px 0;color:var(--accent)}
+    .content h2{margin:0;font-size:18px;color:var(--muted);font-weight:500}
+
+    .message{
+      margin-top:18px;padding:16px;border-radius:12px;background:linear-gradient(180deg,var(--glass),rgba(255,255,255,0.8));box-shadow:inset 0 1px 0 rgba(255,255,255,0.6);font-size:15px;line-height:1.5;color:#222;
+    }
+
+    .meta{display:flex;gap:12px;margin-top:18px;align-items:center}
+    .meta .small{font-size:13px;color:var(--muted)}
+
+    .actions{display:flex;gap:12px;margin-top:20px}
+    .btn{padding:10px 16px;border-radius:10px;border:0;font-weight:600;cursor:pointer}
+    .btn-primary{background:var(--accent);color:white}
+    .btn-ghost{background:transparent;border:1px solid rgba(0,0,0,0.08)}
+
+    /* editable fields look */
+    .editable{outline:none;border:none;background:transparent;font-weight:600}
+
+    footer{margin-top:18px;font-size:13px;color:var(--muted)}
+
+    /* mobile */
+    @media (max-width:880px){
+      .card{grid-template-columns:1fr;}
+      .photo-wrap{height:300px}
+      .content h1{font-size:36px}
+    }
+
+    /* little confetti animation */
+    .confetti{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none}
+    .confetti span{position:absolute;width:8px;height:14px;border-radius:2px;opacity:0;transform:translateY(-20px);animation:fall 2s linear infinite}
+    @keyframes fall{
+      0%{opacity:0;transform:translateY(-40px) rotate(0deg)}
+      10%{opacity:1}
+      100%{opacity:1;transform:translateY(520px) rotate(360deg)}
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="photo-wrap">
+      <div class="photo" id="photo" style="background-image: url('https://scontent.fmnl13-3.fna.fbcdn.net/v/t39.30808-6/536273553_1169485195232724_2113321484926003516_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeFYsXMAhiQ5ZftWetE3XbJqjSSfqWj5DsmNJJ-paPkOyWLI77raZX8qhRBkZy68oqNuQJ6KeLytq08sKVZh1yK7&_nc_ohc=F0l_5vPwh7wQ7kNvwH6jVu-&_nc_oc=AdmL7aWMT6OG9Q_RES-uMijGTKp4WAo9xcRjuCWio3Q0C5i7d30zFRGmw_-7Us9NhqiJnoAPpU8DBfpf3s-u_opq&_nc_zt=23&_nc_ht=scontent.fmnl13-3.fna&_nc_gid=4uwRFBT8ukG0hKSb2QRzyA&oh=00_AfiDuFqqpZMBJZr2hF8t0BxaGXG51Dc8zxNWlgIsEQtdyg&oe=692790AF');"></div>
+      <div class="heart-badge">❤ For you</div>
+      <div class="photo-credit" id="credit">-- from someone who cares</div>
+    </div>
+
+    <div class="content">
+      <h1 contenteditable="true" class="editable" id="title">To my crush</h1>
+      <h2 contenteditable="true" class="editable" id="subtitle">(Maraine)</h2>
+
+      <div class="message" contenteditable="true" id="message">
+        "I don’t know how to say this perfectly… but you’ve been making my days feel lighter, and my heart feel fuller. I think I’m starting to really like you."— <strong>Your admirer</strong>
+      </div>
+
+      <div class="meta">
+        <div class="small">Mood: <span contenteditable="true" id="mood">butterflies</span></div>
+        <div class="small">Date: <span id="date"></span></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="revealBtn">Send a sweet message</button>
+        
+      </div>
+
+      
+
+      
+    </div>
+
+    <!-- confetti pieces generated by JS -->
+    <div class="confetti" id="confetti"></div>
+  </div>
+
+  <script>
+    // set today's date
+    document.getElementById('date').textContent = new Date().toLocaleDateString();
+
+    // apply image
+    document.getElementById('https://scontent.fmnl13-3.fna.fbcdn.net/v/t39.30808-6/536273553_1169485195232724_2113321484926003516_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeFYsXMAhiQ5ZftWetE3XbJqjSSfqWj5DsmNJJ-paPkOyWLI77raZX8qhRBkZy68oqNuQJ6KeLytq08sKVZh1yK7&_nc_ohc=F0l_5vPwh7wQ7kNvwH6jVu-&_nc_oc=AdmL7aWMT6OG9Q_RES-uMijGTKp4WAo9xcRjuCWio3Q0C5i7d30zFRGmw_-7Us9NhqiJnoAPpU8DBfpf3s-u_opq&_nc_zt=23&_nc_ht=scontent.fmnl13-3.fna&_nc_gid=4uwRFBT8ukG0hKSb2QRzyA&oh=00_AfiDuFqqpZMBJZr2hF8t0BxaGXG51Dc8zxNWlgIsEQtdyg&oe=692790AF').addEventListener('click', ()=>{
+      const url = document.getElementById('https://scontent.fmnl13-3.fna.fbcdn.net/v/t39.30808-6/536273553_1169485195232724_2113321484926003516_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeFYsXMAhiQ5ZftWetE3XbJqjSSfqWj5DsmNJJ-paPkOyWLI77raZX8qhRBkZy68oqNuQJ6KeLytq08sKVZh1yK7&_nc_ohc=F0l_5vPwh7wQ7kNvwH6jVu-&_nc_oc=AdmL7aWMT6OG9Q_RES-uMijGTKp4WAo9xcRjuCWio3Q0C5i7d30zFRGmw_-7Us9NhqiJnoAPpU8DBfpf3s-u_opq&_nc_zt=23&_nc_ht=scontent.fmnl13-3.fna&_nc_gid=4uwRFBT8ukG0hKSb2QRzyA&oh=00_AfiDuFqqpZMBJZr2hF8t0BxaGXG51Dc8zxNWlgIsEQtdyg&oe=692790AF').value.trim();
+      if(!url) return alert('https://scontent.fmnl13-3.fna.fbcdn.net/v/t39.30808-6/536273553_1169485195232724_2113321484926003516_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeFYsXMAhiQ5ZftWetE3XbJqjSSfqWj5DsmNJJ-paPkOyWLI77raZX8qhRBkZy68oqNuQJ6KeLytq08sKVZh1yK7&_nc_ohc=F0l_5vPwh7wQ7kNvwH6jVu-&_nc_oc=AdmL7aWMT6OG9Q_RES-uMijGTKp4WAo9xcRjuCWio3Q0C5i7d30zFRGmw_-7Us9NhqiJnoAPpU8DBfpf3s-u_opq&_nc_zt=23&_nc_ht=scontent.fmnl13-3.fna&_nc_gid=4uwRFBT8ukG0hKSb2QRzyA&oh=00_AfiDuFqqpZMBJZr2hF8t0BxaGXG51Dc8zxNWlgIsEQtdyg&oe=692790AF');
+      document.getElementById('https://scontent.fmnl13-3.fna.fbcdn.net/v/t39.30808-6/536273553_1169485195232724_2113321484926003516_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeFYsXMAhiQ5ZftWetE3XbJqjSSfqWj5DsmNJJ-paPkOyWLI77raZX8qhRBkZy68oqNuQJ6KeLytq08sKVZh1yK7&_nc_ohc=F0l_5vPwh7wQ7kNvwH6jVu-&_nc_oc=AdmL7aWMT6OG9Q_RES-uMijGTKp4WAo9xcRjuCWio3Q0C5i7d30zFRGmw_-7Us9NhqiJnoAPpU8DBfpf3s-u_opq&_nc_zt=23&_nc_ht=scontent.fmnl13-3.fna&_nc_gid=4uwRFBT8ukG0hKSb2QRzyA&oh=00_AfiDuFqqpZMBJZr2hF8t0BxaGXG51Dc8zxNWlgIsEQtdyg&oe=692790AF').style.backgroundImage = `url('${url}')`;
+    });
+
+      // reveal button: simple playful reveal + confetti
+      document.getElementById('revealBtn').addEventListener('click', ()=>{
+        const messageEl = document.getElementById('message');
+        messageEl.innerHTML = messageEl.innerHTML + '<p style="margin-top:12px;font-weight:700;color:var(--accent)">P.S. If you feel the same, say hi 💌</p>';
+        // create confetti pieces
+        const confetti = document.getElementById('confetti');
+        confetti.innerHTML = '';
+        for(let i=0;i<24;i++){
+          const s = document.createElement('span');
+          s.style.left = Math.random()*100+'%';
+          s.style.top = Math.random()*10+'%';
+          s.style.background = `hsl(${Math.random()*360} 80% 60%)`;
+          s.style.animationDelay = (Math.random()*0.6)+'s';
+          s.style.transform = `translateY(-40px) rotate(${Math.random()*360}deg)`;
+          s.style.width = (6+Math.random()*10)+'px';
+          s.style.height = (10+Math.random()*14)+'px';
+          confetti.appendChild(s);
+        }
+        // gently pulse the card
+        const card = document.getElementById('card');
+        // small pulse animation
+        if (card && card.animate) {
+          card.animate([
+            { transform: 'scale(1)' },
+            { transform: 'scale(1.02)' },
+            { transform: 'scale(1)' }
+          ], { duration: 450, easing: 'ease-in-out' });
+        }
+  
+        // remove confetti after a short delay
+        setTimeout(()=>{ confetti.innerHTML = ''; }, 2500);
+      });
+  
+      // allow Enter key in image URL input to apply image
+      document.getElementById('imgUrl').addEventListener('keydown', (e)=>{
+        if(e.key === 'Enter'){
+          e.preventDefault();
+          document.getElementById('applyImg').click();
+        }
+      });
+  
+      // persist editable fields to localStorage
+      ['title','subtitle','message','mood'].forEach(id=>{
+        const el = document.getElementById(id);
+        if(!el) return;
+        el.addEventListener('input', ()=> localStorage.setItem('crush_'+id, el.innerHTML));
+        const saved = localStorage.getItem('crush_'+id);
+        if(saved) el.innerHTML = saved;
+      });
+  
+      // download current page as an HTML file
+      document.getElementById('downloadBtn').addEventListener('click', ()=>{
+        const doctype = '<!doctype html>';
+        const html = document.documentElement.outerHTML;
+        const blob = new Blob([doctype + '\n' + html], {type:'text/html'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'for-my-crush.html';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(()=>URL.revokeObjectURL(url), 1000);
+      });
+  
+    </script>

@@ -1,0 +1,75 @@
+:root{--bg1:#ff9a9e;--bg2:#fecfef;--accent:#ff4d6d;--card:#ffffff}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  background: radial-gradient(circle at 10% 20%, #fff6f8 0%, transparent 20%),
+              linear-gradient(135deg,var(--bg1),var(--bg2));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:2rem;
+}
+.container{max-width:900px;width:100%}
+.card{
+  background:var(--card);
+  border-radius:18px;
+  padding:3rem;
+  box-shadow:0 8px 30px rgba(0,0,0,0.12);
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.heart{
+  width:120px;height:120px;
+  background:linear-gradient(180deg,var(--accent),#ff9ab2);
+  position:absolute;
+  top:-40px; right:-40px;
+  transform:rotate(45deg) scale(1);
+  border-radius:20%;
+  animation:beat 1s infinite ease-in-out;
+  filter:drop-shadow(0 8px 20px rgba(255,77,109,0.25));
+}
+.heart::before, .heart::after{
+  content:"";
+  position:absolute;
+  width:120px;height:120px;
+  background:inherit;
+  border-radius:50%;
+  top:-60px; left:0;
+}
+.heart::after{ left: -60px; top:0; }
+h1{margin:1.5rem 0 0.25rem; font-size:2rem; color:#333}
+.subtitle{color:#666; margin-bottom:1.5rem}
+.btn{
+  display:inline-block;
+  background:linear-gradient(90deg,#ff6b88,#ff4d6d);
+  color:white; padding:0.75rem 1.25rem; border-radius:999px;
+  text-decoration:none; font-weight:600; box-shadow:0 6px 18px rgba(255,77,109,0.25);
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.btn:hover{ transform:translateY(-3px); box-shadow:0 10px 25px rgba(255,77,109,0.28)}
+@keyframes beat{0%,100%{ transform: rotate(45deg) scale(1);}50%{ transform: rotate(45deg) scale(1.08);}}
+
+/* floating mini hearts */
+.card::before, .card::after {
+  content:"";
+  position:absolute;
+  width:14px;height:14px;
+  background:var(--accent);
+  border-radius:50%;
+  left:8%; top:10%;
+  opacity:.6; transform:translateY(0) scale(1);
+  animation:floatUp 4s infinite ease-in-out;
+}
+.card::after{ left:auto; right:10%; top:70%; width:18px; height:18px; animation-delay:1.2s}
+@keyframes floatUp{0%{ transform:translateY(0) scale(1); opacity:.6;}50%{ transform:translateY(-36px) scale(.9); opacity:1;}100%{ transform:translateY(-80px) scale(.6); opacity:0;}}
+
+/* responsive */
+@media (max-width:480px){
+  .card{ padding:2rem; border-radius:14px }
+  .heart{ width:90px;height:90px; top:-30px; right:-30px}
+  .heart::before, .heart::after{ width:90px;height:90px; top:-45px; left:0}
+  h1{ font-size:1.4rem}
+}
